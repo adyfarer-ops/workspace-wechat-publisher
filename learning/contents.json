@@ -1,0 +1,42 @@
+{
+  "used_content_hashes": [],
+  "content_examples": [],
+  "content_patterns": {
+    "搞笑自嘲": {
+      "count": 15,
+      "examples": []
+    },
+    "扎心真实": {
+      "count": 3,
+      "examples": []
+    },
+    "清醒独立": {
+      "count": 7,
+      "examples": []
+    },
+    "发疯文学": {
+      "count": 17,
+      "examples": []
+    },
+    "励志正能量": {
+      "count": 5,
+      "examples": []
+    },
+    "其他": {
+      "count": 345
+    }
+  },
+  "high_performing_contents": [],
+  "structure_patterns": [
+    "正常开头 + 反转结尾",
+    "对比反差",
+    "自嘲式幽默",
+    "扎心式真实"
+  ],
+  "evolution_rules": [
+    "同一标题下文案风格要多样化",
+    "避免文案内容重复",
+    "优先使用高效果风格",
+    "每条文案要有独特角度"
+  ]
+}

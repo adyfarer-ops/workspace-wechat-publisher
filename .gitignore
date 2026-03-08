@@ -1,0 +1,22 @@
+# 敏感配置
+config/wechat-plugin.json
+config/cover-library.json
+
+# 日志文件
+logs/*.log
+
+# 输出文件
+output_v2.html
+*.html
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.tmp
+*.temp
+
+# 学习数据（可选，如需版本控制可删除此行）
+# learning/*.json
+# memory/*.md

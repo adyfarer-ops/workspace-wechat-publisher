@@ -1,0 +1,38 @@
+{
+  "comment_styles": {
+    "共鸣型": {
+      "examples": ["这不就是我吗", "狠狠共情了", "是我没错了"],
+      "effectiveness": "high",
+      "usage_count": 0
+    },
+    "情绪型": {
+      "examples": ["啊啊啊啊啊", "救命", "笑不活了", "绝了"],
+      "effectiveness": "high",
+      "usage_count": 0
+    },
+    "互动型": {
+      "examples": ["姐妹懂我", "发疯带我一个", "监控拆了"],
+      "effectiveness": "high",
+      "usage_count": 0
+    },
+    "幽默型": {
+      "examples": ["笑死我了", "哈哈哈", "太扎心了"],
+      "effectiveness": "medium",
+      "usage_count": 0
+    }
+  },
+  "banned_phrases": ["太真实了", "哈哈哈", "说得好", "确实", "太对了"],
+  "evolution_rules": [
+    "避免使用banned_phrases中的词汇",
+    "评论要像朋友聊天，不是机器人",
+    "根据文案内容选择评论风格",
+    "每条评论要有情绪",
+    "同一条文案的评论要不同风格"
+  ],
+  "high_performing_comments": [],
+  "improvement_areas": [
+    "增加评论多样性",
+    "提高口语化程度",
+    "增强互动感"
+  ]
+}

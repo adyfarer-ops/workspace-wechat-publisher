@@ -1,0 +1,11 @@
+{
+  "feedback_history": [],
+  "rating_criteria": {
+    "标题": {"description": "是否吸引人、是否有爆款潜力", "scale": "1-5分"},
+    "文案": {"description": "是否有梗、是否扎心、是否多样", "scale": "1-5分"},
+    "评论": {"description": "是否像真人、是否有情绪、是否互动感强", "scale": "1-5分"},
+    "整体": {"description": "是否符合橘子诗风格", "scale": "1-5分"}
+  },
+  "improvement_actions": [],
+  "last_feedback_date": ""
+}
