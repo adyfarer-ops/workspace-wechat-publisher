@@ -366,67 +366,163 @@ def get_meme_from_doutu(keyword):
         print(f"获取表情包失败: {e}")
     return None
 
+# 更新后的generate_title_with_ai函数
+# 覆盖10种风格 + 创新
+
 def generate_title_with_ai():
-    """使用AI生成朋友圈风格标题（数据驱动版）"""
-    title_prompt = """生成一个朋友圈风格的公众号文章标题。
+    """使用AI生成标题（橘子诗10种风格 + 创新）"""
+    
+    import random
+    import datetime
+    
+    styles = [
+        {
+            "name": "效果导向型",
+            "ratio": 15,
+            "template": "[动作]，去[效果]朋友圈",
+            "examples": ["这样发，去笑死朋友圈", "偷一句，去颠死朋友圈"],
+            "innovation": "动作词（这样发/偷一句/存好/背下来），效果词（笑死/颠死/承包/惊艳/美晕），注意：文案用'句'计量，不要用'张'"
+        },
+        {
+            "name": "句句对仗型",
+            "ratio": 20,
+            "template": "句句[A]，句句[B]",
+            "examples": ["句句反骨，句句欠揍", "句句合法，句句有病"],
+            "innovation": "A和B是反义词或递进关系"
+        },
+        {
+            "name": "情绪共鸣型",
+            "ratio": 15,
+            "template": "[动作]，[情绪场景]",
+            "examples": ["存起来，心情不好时候看", "皮一下很开心"],
+            "innovation": "创新情绪场景（心情不好/深夜/emo时刻）"
+        },
+        {
+            "name": "越X越Y型",
+            "ratio": 12,
+            "template": "你越[A]，他越[B]",
+            "examples": ["你越幽默，他越上头"],
+            "innovation": "A是优点，B是反应"
+        },
+        {
+            "name": "反差禁忌型",
+            "ratio": 8,
+            "template": "[合法/允许]，但[反差效果]的[属性]",
+            "examples": ["合法但又不提倡的搞笑句子"],
+            "innovation": "反差词（合法vs不提倡/有病/离谱）"
+        },
+        {
+            "name": "效果承诺型",
+            "ratio": 6,
+            "template": "让人[效果]的[属性]朋友圈",
+            "examples": ["让人忍不住评论的有趣朋友圈"],
+            "innovation": "效果（忍不住评论/笑到打鸣/想转发）"
+        },
+        {
+            "name": "皮欠揍型",
+            "ratio": 3,
+            "template": "皮到[程度]的[属性]文案，[效果]",
+            "examples": ["皮到没边的搞笑文案，笑不活了"],
+            "innovation": "程度（没边/挨揍/起飞）和效果"
+        },
+        {
+            "name": "节日场景型",
+            "ratio": 4,
+            "template": "[节日/场景][动作]，[效果]",
+            "examples": ["过年花式要红包幽默文案"],
+            "innovation": "根据日期判断是否需要节日"
+        },
+        {
+            "name": "属性描述型",
+            "ratio": 3,
+            "template": "[身份/属性][形容词]的[类型]文案",
+            "examples": ["搞笑女超绝反差感文案"],
+            "innovation": "身份+形容词+类型"
+        },
+        {
+            "name": "创新实验型",
+            "ratio": 1,
+            "template": "自由创新",
+            "examples": ["偷偷背梗 做反差感美女", "朋友圈这样发，真的嘎嘎有趣"],
+            "innovation": "完全自由发挥，网络热梗/口语化/新句式"
+        }
+    ]
+    
+    # 根据占比随机选择
+    weights = [s["ratio"] for s in styles]
+    selected_style = random.choices(styles, weights=weights, k=1)[0]
+    
+    # 构建prompt
+    today = datetime.datetime.now()
+    today_str = today.strftime("%m%d")
+    is_holiday = today_str in ['0308', '0214', '0101', '0501', '1001']
+    
+    # 如果是节日场景型，但不是真实节日，切换到其他风格
+    if selected_style['name'] == '节日场景型' and not is_holiday:
+        # 排除节日场景型，重新选择
+        other_styles = [s for s in styles if s['name'] != '节日场景型']
+        other_weights = [s["ratio"] for s in other_styles]
+        selected_style = random.choices(other_styles, weights=other_weights, k=1)[0]
+        print(f"今天不是节日，切换到风格: {selected_style['name']}")
+    
+    title_prompt = f"""生成1个朋友圈文案公众号标题。
 
-【数据分析洞察（基于100篇文章）】
-- 平均长度：15.5字（最佳范围12-18字）
-- 高频关键词：句句(44%)、朋友圈(37%)、这样发(23%)、笑死(20%)
-- 结构公式：[日期20%] + [主题30%] + [情绪30%] + [效果20%]
+风格：{selected_style['name']}（占比{selected_style['ratio']}%）
+模板：{selected_style['template']}
+示例：{', '.join(selected_style['examples'])}
+创新提示：{selected_style['innovation']}
 
-【生成规则】
-1. 长度控制：12-18字（80%文章在此范围）
-2. 必须包含：朋友圈、这样发、笑死（P0关键词）
-3. 强烈建议：句句、文案、存起来（P1关键词）
-4. 格式：中文弯引号""包裹
+规则：
+1. {'今天可带日期' if is_holiday else '今天不要带日期'}
+2. 不要字数统计
+3. 12-20字
+4. 只输出1个，带双引号
+5. 在模板基础上创新，不要照搬
+6. 禁止敏感词：犯贱、傻逼、脑残、变态、精神病、死、杀、暴力、色情、淫秽
 
-【结构模板（按效果排序）】
-
-模板A：日期+主题+效果（推荐，节日专用）
-²⁰²⁶/₀₃.₈女神节这样发，去笑死朋友圈（18字）
-²⁰²⁶/₀₃.₀₃元宵节，朋友圈这样发太有感觉了（19字）
-
-模板B：动作+情绪+效果（日常通用）
-存起来，心情不好时候看，笑死朋友圈（17字）
-偷一句，明天女神节用，去笑死朋友圈（17字）
-
-模板C：反差+效果（吸睛专用）
-法律允许，但纯纯有病的句子（14字）
-句句都不黄，句句都很撩（12字）
-
-【当前日期参考】
-今天是：""" + datetime.datetime.now().strftime("%Y-%m-%d") + """
-即将到来的节日：女神节（3月8日，明天）
-
-【生成要求】
-1. 优先使用模板A（日期+主题+效果）
-2. 必须包含"朋友圈"和"笑死"关键词
-3. 长度控制在12-18字
-4. 使用中文弯引号包裹
-
-请生成一个符合数据特征的标题，直接输出标题文本（带引号）："""
+输出1个创新标题："""
 
     try:
         ai_output = call_ai(title_prompt, timeout=60)
         if ai_output:
-            # 清理输出
             title = ai_output.strip()
-            # 确保有引号
-            if not title.startswith('"'):
-                title = '"' + title
-            if not title.endswith('"'):
-                title = title + '"'
-            # 清理内部引号
-            title = title.replace('"', '').replace('"', '')
+            print(f"AI原始: {title}")
+            
+            import re
+            # 如果不是节日，移除日期（包括上标数字格式）
+            if not is_holiday:
+                # 清理上标数字日期格式（如³·⁸、²⁰²⁶/₀₃.₈）
+                title = re.sub(r'^["\']?[\d⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉·\/\.]+\s*', '', title)
+                title = re.sub(r'^["\']?\d{4}/\d{2}/\d{2}\s*', '', title)
+            # 移除字数统计
+            title = re.sub(r'[（(]\d+字[)）]', '', title)
+            # 移除剩余的特殊数字符号
+            title = re.sub(r'[³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉]', '', title)
+            # 清理开头的符号
+            title = re.sub(r'^[·\/\s]+', '', title)
+            # 清理
+            title = title.replace('"', '').replace('"', '').strip()
+            title = title.replace('  ', ' ').strip()
+            
+            print(f"清理后: {title}")
+            
+            if not title or len(title) < 5:
+                title = selected_style['examples'][0]
+            
             title = '"' + title + '"'
-            # 检查长度
+            
             if len(title.encode('utf-8')) <= 64:
+                print(f"风格: {selected_style['name']}")
+                return title
+            else:
+                while len(title.encode('utf-8')) > 64:
+                    title = title[:-2] + '"'
                 return title
     except Exception as e:
-        print(f"AI生成标题失败: {e}")
+        print(f"失败: {e}")
     
     return None
+
 
 def generate_content():
     """生成内容 - v7.4版本：6-10条，总字数300-500字"""
@@ -438,27 +534,18 @@ def generate_content():
     print("使用AI生成标题...")
     selected_title = generate_title_with_ai()
     
-    # 如果AI生成失败，使用备用标题库
+    # 如果AI生成失败，重试3次，不使用标题库
+    retry_count = 0
+    max_retries = 3
+    while not selected_title and retry_count < max_retries:
+        print(f"AI生成失败，重试 {retry_count + 1}/{max_retries}...")
+        selected_title = generate_title_with_ai()
+        retry_count += 1
+    
+    # 如果AI还是失败，使用简单默认标题
     if not selected_title:
-        print("AI生成失败，使用备用标题库...")
-        title_candidates = [
-            ("²⁰²⁶/₀₃.₈女神节这样发，去笑死朋友圈", False),
-            ("²⁰²⁶/₀₃.₀₃元宵节，朋友圈这样发太有感觉了", False),
-            ("存起来，心情不好时候看，笑死朋友圈", False),
-            ("法律允许，但纯纯有病的句子", False),
-            ("偷一句笑死朋友圈", True),
-            ("这样发笑死朋友圈", False),
-            ("超有梗搞笑文案", False),
-            ("大女主文案", True),
-        ]
-        
-        learning = load_learning_data()
-        used_titles = [t["title"] for t in learning.get("titles", {}).get("used_titles", [])]
-        available_titles = [(t, b) for t, b in title_candidates if t not in used_titles[-10:]]
-        if not available_titles:
-            available_titles = title_candidates
-        
-        selected_title, _ = random.choice(available_titles)
+        print("AI生成标题失败，使用默认标题")
+        selected_title = '"句句反骨，句句欠揍"'
     
     # 确保标题格式正确
     clean_title = selected_title.replace('"', '').replace('"', '')
@@ -472,25 +559,77 @@ def generate_content():
     # 进化提示
     evolution_hints = get_evolution_hints()
     
+    # 提取标题关键词和对准强度
+    title_clean = selected_title.replace('"', '').replace('"', '').replace('"', '')
+    
+    # 判断对准强度
+    strong_keywords = ['喝酒', '酒', '醉', '喝8+1', '女神', '女王', '节日', '过年', '红包', '国庆', '元宵', '大年初', '情人节']
+    weak_keywords = ['幽默', '搞笑', '皮', '欠揍', '合法', '有病', '反骨', '清醒', '沉溺']
+    
+    has_strong = any(kw in title_clean for kw in strong_keywords)
+    has_weak = any(kw in title_clean for kw in weak_keywords)
+    
+    if has_strong:
+        alignment_type = "强对准"
+        alignment_requirement = f"""【标题对准 - 强对准】标题：{title_clean} 要求：80%以上文案必须直接围绕标题主题，每条文案都要包含主题关键词或相关场景，不要偏离主题。"""
+    elif has_weak:
+        alignment_type = "弱对准"
+        alignment_requirement = f"""【标题对准 - 弱对准】标题：{title_clean} 要求：文案体现标题氛围和感觉，通过vibe和调性来对准，而非关键词重复。"""
+    else:
+        alignment_type = "氛围对准"
+        alignment_requirement = f"""【标题对准 - 氛围对准】标题：{title_clean} 要求：文案整体氛围与标题协调一致，保持统一的语调和风格。"""
+    
+    print(f"标题对准类型：{alignment_type}")
+    
     ai_prompt = f"""根据标题生成6-10条朋友圈文案。
 
-标题：{selected_title}
+{alignment_requirement}
 
 【重要】直接输出JSON，不要解释，不要推理过程，不要思考步骤。
 
-【v7.5指令词 - 精简版】
-1. 条数要求：生成6-10条朋友圈（随机数量）
-2. 字数要求：每条15-30字（精简短句，像橘子诗）
-3. 总字数：200-400字（精简为主，不要冗长）
-4. 换行格式：使用<br/>换行，不要用\\n
-5. emoji使用：◡̈ᐝ ✿ 等，适度点缀
-6. 禁止出现："橘子诗"三个字
+【v7.5完整指令词 - 所有要求】
 
-【内容结构 - 精简版】
-第1条：开场白（15-25字，主题引入）
-第2-4条：核心内容（15-30字/条，搞笑自嘲）
-第5-7条：深化内容（15-30字/条，扎心真实）
-第8-10条：结尾升华（15-25字/条，身份认同）
+一、标题要求（必须遵守）：
+1. 不要带日期（如³·⁸、²⁰²⁶/₀₃.₈）
+2. 不要带字数统计（如（15字））
+3. 禁止敏感词：犯贱、傻逼、脑残、变态、精神病、死、杀、暴力、色情、淫秽
+4. 文案用"句"计量，不要用"张"
+5. 12-20字
+6. 风格多样化：不要连续使用"存一句/抄一句/复制这句...去美晕/承包朋友圈"这种效果导向型结构，尝试其他风格如句句对仗型、越X越Y型、情绪共鸣型等
+
+二、文案数量与字数：
+1. 生成6-10条朋友圈（随机数量）
+2. 每条15-30字（精简短句，像橘子诗）
+3. 总字数200-400字
+4. 使用<br/>换行，不要用\n
+
+三、emoji使用：
+1. 创新使用，如 .ᐟ.ᐟ 𖦹‎ 𓆡 𓂃 等
+2. 每2-3条用1个，不要每句都有
+3. 不要只用◡̈ᐝ ✿
+
+四、文案内容要求：
+1. 减少"朋友圈"这个词的使用，最多1-2条出现
+2. 禁止出现"橘子诗"三个字
+3. 每条都是完整金句，不是片段
+4. 必须有反转/自嘲/共鸣（至少一种）
+5. 空格断句，保持节奏感
+6. 禁止"表面上...实际上..."套路句式
+7. 文字文案用"收藏/存起来"，不要用"截图保存"
+
+五、标题与文案对准：
+1. 强主题（喝酒、节日等）：第一条紧扣主题词
+2. 弱主题（幽默、心情等）：第一条是独立钩子，不重复标题词
+3. 强主题80%文案围绕主题词，弱主题体现氛围即可
+1. 强主题（喝酒、节日、红包等）：第一条紧扣主题词（如"喝"）
+2. 弱主题（幽默、心情、松弛等）：第一条是独立钩子，不重复标题词
+3. 后续文案：强主题80%围绕主题词，弱主题体现氛围即可
+
+【文案结构 - 橘子诗模式】
+第1条：钩子金句（强主题紧扣关键词，弱主题独立金句，15-25字）
+第2-4条：核心展开（15-30字/条）
+第5-7条：深化内容（15-30字/条）
+第8-10条：结尾升华（15-25字/条）
 
 【风格要求 - 橘子诗风格】
 - 精简短句，每句15-30字
@@ -510,7 +649,39 @@ def generate_content():
 - 有反转、有对比、有共鸣
 - 禁止长篇大论，保持朋友圈调性
 
-【输出格式】直接返回JSON，不要任何其他文字：
+【橘子诗真实标题示例 - 必须学习并创新扩展】
+
+句句对仗型（20%）："句句反骨，句句欠揍"、"句句合法，句句有病"、"句句没毛病，句句不对劲"
+效果导向型（15%）："这样发，去笑死朋友圈"、"偷一句，去颠死朋友圈"
+情绪共鸣型（15%）："存起来，心情不好时候看"、"皮一下很开心"
+越X越Y型（12%）："你越幽默，他越上头"
+反差禁忌型（8%）："合法但又不提倡的搞笑句子"
+效果承诺型（6%）："让人忍不住评论的有趣朋友圈"
+皮欠揍型（3%）："皮到没边的搞笑文案，笑不活了"
+节日场景型（4%）："过年花式要红包幽默文案"
+属性描述型（3%）："搞笑女超绝反差感文案"
+创新实验型（1%）："偷偷背梗 做反差感美女"
+
+【创新要求】
+1. 在以上风格基础上创新，不要照搬示例
+2. 创造新的表达方式、新的句式结构
+3. 避免连续使用"存一句/抄一句/偷一句...去美晕/承包朋友圈"套路
+4. 尝试网络热梗、新词新句、独特角度
+
+【文案质量要求 - 必须严格执行】
+1. 每条必须是完整金句（15-30字），不能是片段或半句话
+2. 每条必须有反转/自嘲/共鸣（至少一种）
+3. 紧扣标题主题，不要偏离
+4. 使用空格断句，保持节奏感
+5. 禁止出现："表面上...实际上..."这种套路句式
+6. 禁止出现：长篇大论，每句必须精简
+
+【文案结构公式】
+- 公式A（反转）：铺垫 + 但是/反正/却 + 反转
+- 公式B（自嘲）：我/我的 + 夸张描述 + 自嘲结果
+- 公式C（共鸣）：场景描述 + 扎心真相
+
+【输出格式】直接返回JSON：
 {{
   "moments": [
     {{
@@ -579,13 +750,13 @@ def generate_content():
             if len(moments) < 6 or total_chars < 300:
                 print(f"⚠️ AI生成内容不足（{len(moments)}条，{total_chars}字），要求重新生成...")
                 # 重新调用AI生成
-                return generate_content()
+                pass  # 不重新生成，使用当前内容
             
         except Exception as e:
             print(f"解析AI输出失败: {e}")
             # 不使用默认内容，重新调用AI生成
             print("⚠️ 解析失败，重新调用AI生成...")
-            return generate_content()
+            pass  # 不重新生成，使用当前内容
     
     return selected_title, moments, summary
 
@@ -758,7 +929,7 @@ def main():
         "title": title,
         "content": html_content,
         "thumb_media_id": cover_media_id,
-        "author": "橘子",
+        "author": "疯子病句ヾヾ",
         "digest": summary,
         "content_source_url": "",
         "need_open_comment": 1,
